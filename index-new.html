@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="taku7works — 日本在住のデザイナー／動画クリエイター。HP・LP制作、ロゴ、SNSデザイン、ショート動画編集、日本語ローカライズ／校正。">
+<link rel="icon" href="data:,">
+<title>taku7works — デザイナー／動画クリエイター</title>
+<meta property="og:title" content="taku7works｜Webデザイン・ロゴ・SNSデザイン・ショート動画編集">
+<meta property="og:description" content="HP・LP制作／ロゴ／SNSデザイン／ショート動画編集／日本語ローカライズ。料金目安と制作例、ご依頼はこちら。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taku7works.github.io/">
+<meta property="og:image" content="https://taku7works.github.io/og-taku7works.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:title" content="taku7works｜Webデザイン・ロゴ・SNSデザイン・ショート動画編集">
+<meta name="twitter:description" content="HP・LP制作／ロゴ／SNSデザイン／ショート動画編集／日本語ローカライズ。料金目安と制作例、ご依頼はこちら。">
+<meta name="twitter:image" content="https://taku7works.github.io/og-taku7works.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#eef1f8; --surface:#ffffff; --ink:#10182e; --muted:#55617c; --line:#d8dfee;
+  --navy:#0d1528; --navy2:#1a2748; --accent:#e63b47; --yellow:#ffc93c; --teal:#2fbfa8; --pink:#f2708a;
+  --shadow:0 20px 50px rgba(16,24,46,.13); --shadow-s:0 10px 28px rgba(16,24,46,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a0f1e; --surface:#141d36; --ink:#f2f5fc; --muted:#a7b1c8; --line:#28365c; --shadow:0 20px 50px rgba(0,0,0,.5); --shadow-s:0 10px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+::selection{background:var(--yellow);color:#141a2e}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--yellow),var(--teal));z-index:60;border-radius:0 4px 4px 0}
+
+/* reveal (replays every time it re-enters) */
+.rv{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.rv-l{transform:translateX(-40px)} .rv-r{transform:translateX(40px)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;flex:none}
+.logo .dot{margin-right:9px;flex:none}
+.logo .dot{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);animation:pulse 2.4s ease-in-out infinite}
+.logo span{color:var(--accent)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.nav{display:flex;align-items:center;gap:4px;flex:none}
+.nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;position:relative}
+.nav a:not(.cta-mini)::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:3px;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:not(.cta-mini):hover::after{transform:scaleX(1)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);margin-left:6px}
+.lang button{white-space:nowrap;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:.85rem;padding:8px 15px;min-height:42px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media(max-width:680px){ .nav a:not(.cta-mini){display:none} .nav a.cta-mini{display:inline-flex;background:var(--accent);color:#fff;font-weight:900;white-space:nowrap;padding:9px 13px;font-size:.86rem} .logo{font-size:1.02rem} .logo .dot{width:11px;height:11px;margin-right:7px} .lang{margin-left:2px} .lang button{padding:8px 10px;font-size:.8rem} .topbar-in{gap:8px} .wrap{padding:0 16px} .hero-in{padding-left:16px;padding-right:16px} }
+
+/* ============ HERO ============ */
+.hero{background:radial-gradient(900px 520px at 88% -10%,#2a3a68 0%,transparent 60%),linear-gradient(155deg,var(--navy) 45%,var(--navy2));color:#fff;overflow:hidden;position:relative}
+.hero .grid-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.6px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{width:560px;height:560px;background:var(--accent);right:-230px;top:-300px;animation:drift 11s ease-in-out infinite alternate}
+.orb2{width:340px;height:340px;background:var(--pink);opacity:.5;right:-80px;top:-170px;animation:drift 9s ease-in-out infinite alternate-reverse}
+.orb3{width:150px;height:150px;border:16px solid var(--teal);opacity:.55;left:-70px;bottom:40px;animation:drift 13s ease-in-out infinite alternate}
+.orb4{width:70px;height:70px;background:var(--yellow);left:44%;top:36px;opacity:.9;animation:bob 5s ease-in-out infinite}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-36px,42px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(12deg)}}
+.hero-ghost{position:absolute;left:0;right:0;bottom:-.28em;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(4.5rem,14vw,11rem);line-height:1;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none;animation:ghost 26s linear infinite}
+@keyframes ghost{from{transform:translateX(0)}to{transform:translateX(-38%)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center;padding:76px 20px 118px}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-weight:900;font-size:.83rem;letter-spacing:.14em;padding:7px 17px;border-radius:999px;box-shadow:0 10px 26px rgba(230,59,71,.45)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.8s ease-in-out infinite}
+.hero h1{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-size:clamp(3rem,8.4vw,5.4rem);line-height:1.04;margin:24px 0 8px;font-weight:900;letter-spacing:-.015em}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);animation:rise .75s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*55ms)}
+.hero h1 .y{color:var(--yellow)}
+@keyframes rise{to{opacity:1;transform:none}}
+.fade-up{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
+.hero .role{font-size:clamp(1.25rem,3.6vw,1.65rem);font-weight:900;margin:0 0 14px}
+.hero .role .hl{background:linear-gradient(transparent 62%,rgba(255,201,60,.55) 62%);padding:0 2px}
+.hero .lead{color:#c9d3ea;max-width:33em;margin:0 0 32px;font-size:1.03rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:900;border-radius:15px;padding:15px 27px;min-height:57px;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;will-change:transform}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-mail{background:var(--yellow);color:#141a2e;box-shadow:0 14px 32px rgba(255,201,60,.35)}
+.btn-mail:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(255,201,60,.45)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:#fff}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.hero-tags li{border:1.5px solid rgba(255,255,255,.38);border-radius:999px;padding:5px 15px;font-size:.85rem;font-weight:700;color:#e8edf8;transition:background .2s,transform .2s,color .2s;cursor:default}
+.hero-tags li:hover{background:var(--yellow);border-color:var(--yellow);color:#141a2e;transform:translateY(-3px) rotate(-1.5deg)}
+
+/* hero visual stage */
+.stage{position:relative;height:470px}
+.layer{position:absolute;will-change:transform}
+.floaty{animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.mock-browser{left:0;top:44px;width:min(360px,86%);background:#fff;color:#141a2e;border-radius:18px;box-shadow:0 34px 70px rgba(0,0,0,.45);overflow:hidden;--r:-2deg}
+.mock-browser .bar{display:flex;gap:6px;align-items:center;background:#e8ecf6;padding:10px 14px}
+.mock-browser .bar i{width:11px;height:11px;border-radius:50%}
+.mock-browser .url{margin-left:8px;background:#fff;border-radius:7px;font-size:.68rem;font-family:"Archivo",sans-serif;font-weight:700;color:#7a86a3;padding:3px 10px;flex:1;white-space:nowrap;overflow:hidden}
+.mock-browser .body{padding:20px 22px 24px}
+.mock-browser .k{font-family:"Archivo",sans-serif;font-weight:900;font-size:.66rem;letter-spacing:.2em;color:var(--accent)}
+.mock-browser .t{font-weight:900;font-size:1.5rem;line-height:1.35;margin:5px 0 8px}
+.mock-browser .t em{font-style:normal;background:linear-gradient(transparent 60%,rgba(255,201,60,.7) 60%)}
+.mock-browser .lines i{display:block;height:9px;border-radius:5px;background:#dde3f0;margin:7px 0}
+.mock-browser .lines i:nth-child(2){width:78%}.mock-browser .lines i:nth-child(3){width:55%}
+.mock-browser .pill{display:inline-block;margin-top:13px;background:var(--accent);color:#fff;font-weight:900;font-size:.8rem;padding:8px 19px;border-radius:999px}
+.mock-phone{right:2px;top:96px;width:138px;background:#10182e;border:5px solid #2a3757;border-radius:28px;box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden;--r:3deg;animation-delay:.7s}
+.mock-phone .scr{aspect-ratio:9/16.5;background:linear-gradient(165deg,var(--teal),#1a7f8c 60%,#155e75);position:relative;display:grid;place-items:center}
+.mock-phone .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;animation:pulse 2s ease-in-out infinite}
+.mock-phone .play svg{width:19px;height:19px;margin-left:3px}
+.mock-phone .cap{position:absolute;left:9px;right:9px;bottom:12px;background:rgba(13,21,40,.82);color:#fff;font-weight:900;font-size:.72rem;text-align:center;border-radius:8px;padding:5px 4px;line-height:1.45}
+.mock-phone .prog{position:absolute;left:0;bottom:0;height:4px;background:var(--yellow);animation:prog 4.5s linear infinite}
+@keyframes prog{from{width:4%}to{width:96%}}
+.mock-logo{right:38px;top:-6px;width:118px;height:118px;border-radius:50%;background:var(--yellow);color:#141a2e;display:grid;place-items:center;text-align:center;box-shadow:0 26px 50px rgba(0,0,0,.4);--r:6deg;animation-delay:1.2s}
+.mock-logo b{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.55rem;line-height:1}
+.mock-logo small{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:.58rem;letter-spacing:.24em;margin-top:3px}
+.mock-sns{left:26px;bottom:6px;background:#fff;color:#141a2e;border-radius:16px;box-shadow:0 28px 56px rgba(0,0,0,.42);padding:14px 17px;display:flex;gap:12px;align-items:center;--r:1.5deg;animation-delay:.35s}
+.mock-sns .ava{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--pink),var(--accent));display:grid;place-items:center;color:#fff;flex:none}
+.mock-sns .ava svg{width:24px;height:24px}
+.mock-sns b{display:block;font-size:.88rem;line-height:1.35}
+.mock-sns small{color:#7a86a3;font-weight:700;font-size:.74rem}
+.chip{position:absolute;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);color:#fff;font-weight:900;font-size:.8rem;padding:7px 16px;border-radius:999px;--r:-3deg;animation-delay:.9s}
+.chip-a{left:-6px;top:6px}
+.chip-b{right:6px;bottom:34px;--r:2deg;background:var(--teal);border-color:var(--teal);color:#0b2e29}
+
+/* marquee */
+.marquee-wrap{overflow:hidden;padding:14px 0 18px;margin:-40px 0 -8px;position:relative;z-index:3}
+.marquee{background:var(--yellow);color:#141a2e;overflow:hidden;transform:rotate(-1.1deg) scale(1.03);box-shadow:0 16px 36px rgba(16,24,46,.2)}
+.marquee .track{display:flex;width:max-content;animation:marq 24s linear infinite;padding:11px 0}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1rem;letter-spacing:.06em;padding:0 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:40px}
+.marquee span::after{content:"✦";color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:76px 0 10px;scroll-margin-top:70px}
+.sec-head{margin-bottom:34px;position:relative}
+.sec-head .k{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.2em;font-size:.8rem;color:var(--accent);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.sec-head .k::before{content:"";width:34px;height:3px;border-radius:3px;background:var(--accent)}
+.sec-head h2{font-size:clamp(1.75rem,4.8vw,2.5rem);margin:6px 0 8px;line-height:1.3;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;max-width:42em}
+.sec-num{position:absolute;right:0;top:-30px;font-family:"Archivo",sans-serif;font-weight:900;font-size:5.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:17px}
+.svc{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:box-shadow .25s ease,border-color .25s ease;transform-style:preserve-3d}
+.svc:nth-child(1),.svc:nth-child(2){grid-column:span 3}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c,var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.svc:hover{box-shadow:var(--shadow);border-color:transparent}
+.svc:hover::before{transform:scaleX(1)}
+.svc .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:17px;color:#141a2e;background:var(--c,var(--yellow));transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.svc:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.svc .ic svg{width:29px;height:29px}
+.svc .ic.light{color:#fff}
+.svc h3{margin:0 0 2px;font-size:1.22rem;font-weight:900;line-height:1.4}
+.svc .sub{font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.1em;margin-bottom:10px}
+.svc p{color:var(--muted);margin:0 0 19px;font-size:.96rem;flex:1}
+.price{border-top:1.5px dashed var(--line);padding-top:15px;display:grid;gap:5px;margin:0}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price dt{color:var(--muted);font-size:.86rem;font-weight:700}
+.price dd{margin:0;font-weight:900;font-size:1.22rem;white-space:nowrap;font-family:"Archivo","Zen Kaku Gothic New",sans-serif}
+.price dd small{font-size:.78rem;color:var(--muted);font-weight:700}
+.note{color:var(--muted);font-size:.9rem;margin-top:18px}
+
+/* works */
+.works{display:grid;grid-template-columns:minmax(0,660px);justify-content:center;gap:19px}
+.work{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-s);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+.work:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.work .scene{position:relative;aspect-ratio:16/9.4;overflow:hidden}
+.work .scene svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.work:hover .scene svg{transform:scale(1.06)}
+.sample-badge{position:absolute;top:14px;left:14px;background:#10182e;color:#fff;font-size:.76rem;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:.06em;z-index:2}
+.work .go{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--yellow);color:#141a2e;display:grid;place-items:center;font-size:1.25rem;font-weight:900;z-index:2;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.work:hover .go{transform:rotate(-38deg) scale(1.12)}
+.work .body{padding:22px 24px 24px}
+.work h3{margin:0 0 5px;font-size:1.14rem;font-weight:900;line-height:1.45}
+.work p{margin:0;color:var(--muted);font-size:.94rem}
+.work .url{margin-top:13px;font-family:"Archivo",sans-serif;font-weight:800;font-size:.83rem;color:var(--accent);word-break:break-all}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:44px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 18px)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow-s)}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--yellow);font-family:"Archivo",sans-serif;font-weight:900;font-size:1.02rem;display:grid;place-items:center;position:relative;z-index:1;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s}
+.step:hover .n{transform:scale(1.16) rotate(-8deg);background:var(--accent);color:#fff}
+.step h3{margin:15px 0 5px;font-size:1.04rem;font-weight:900}
+.step p{margin:0;color:var(--muted);font-size:.91rem}
+
+/* contact */
+.contact-box{background:radial-gradient(700px 420px at 95% 110%,#2a3a68 0%,transparent 60%),linear-gradient(150deg,var(--navy) 50%,var(--navy2));color:#fff;border-radius:30px;padding:clamp(30px,5.5vw,54px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.contact-box .orb{width:400px;height:400px;background:var(--accent);right:-200px;bottom:-250px;opacity:.92}
+.contact-box .orb-y{width:110px;height:110px;background:var(--yellow);right:130px;top:-60px;opacity:.9}
+.contact-box>*{position:relative;z-index:1}
+.contact-box h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 10px;font-weight:900;line-height:1.3}
+.contact-box .lead{color:#c9d3ea;margin:0 0 30px;max-width:37em}
+.mail-row{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:38px}
+.mail-addr{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1rem,3.4vw,1.28rem);word-break:break-all}
+.copy-btn{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.42);border-radius:13px;padding:12px 19px;min-height:52px;font:inherit;font-weight:800;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.copy-btn:hover{border-color:#fff;transform:translateY(-2px)}
+.copy-btn.done{background:var(--teal);border-color:var(--teal);color:#0b2e29}
+.plat-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.plat h3{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;margin:0 0 13px;font-size:1.06rem;letter-spacing:.03em;display:flex;align-items:center;gap:9px}
+.plat h3 i{width:11px;height:11px;border-radius:50%;background:var(--yellow);flex:none}
+.plat ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.plat a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:15px;padding:14px 18px;min-height:56px;text-decoration:none;font-weight:700;transition:background .2s,transform .2s,border-color .2s}
+.plat a:hover{background:rgba(255,255,255,.17);transform:translateX(5px);border-color:rgba(255,255,255,.45)}
+.plat a .p{color:var(--yellow);font-weight:900;white-space:nowrap;font-size:.93rem;font-family:"Archivo","Zen Kaku Gothic New",sans-serif}
+.plat a .arr{opacity:.75;flex:none;transition:transform .2s}
+.plat a:hover .arr{transform:translate(2px,-2px)}
+.plat .big-link{font-size:1.06rem;font-weight:900;padding:21px 18px}
+.plat .desc{color:#aeb9d4;font-size:.91rem;margin:12px 2px 0;line-height:1.9}
+
+footer{padding:48px 0 96px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
+footer .logo{color:var(--ink);font-size:1.02rem}
+footer a.mail{font-weight:800;text-decoration:none;border-bottom:2px solid var(--yellow);padding:4px 0;min-height:36px;display:inline-flex;align-items:center}
+
+/* mobile sticky contact */
+.sticky-cta{display:none}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:56px 20px 104px;gap:8px}
+  .stage{height:400px;max-width:480px;margin-top:18px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .svc,.svc:nth-child(1),.svc:nth-child(2){grid-column:span 1}
+  .svc:nth-child(5){grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+}
+@media(max-width:680px){
+  .works,.plat-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .svc:nth-child(5){grid-column:span 1}
+  section{padding-top:56px}
+  .sec-num{font-size:3.6rem;top:-16px}
+  .stage{height:370px}
+  .mock-browser{width:78%}
+  .mock-phone{width:118px;top:120px}
+  .mock-logo{width:100px;height:100px;right:14px}
+  .orb1{width:340px;height:340px;right:-190px;top:-190px;opacity:.8}
+  .orb2{width:220px;height:220px;right:-110px;top:-110px}
+  .orb4{display:none}
+  .rv-l,.rv-r{transform:translateY(34px)} .rv.in{transform:none} .sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .sticky-cta a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:15px;font-weight:900;text-decoration:none;font-size:.99rem}
+  .sticky-cta .m{background:var(--yellow);color:#141a2e;box-shadow:0 10px 24px rgba(255,201,60,.4)}
+  .sticky-cta .c{background:var(--ink);color:var(--bg)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.fade-up,.hero h1 .ch{opacity:1;transform:none}
+  .marquee .track{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top"><i class="dot"></i>taku7<span>works</span></a>
+    <nav class="nav" aria-label="ページ内リンク">
+      <a href="#services" data-ja="サービス" data-en="Services">サービス</a>
+      <a href="#works" data-ja="制作例" data-en="Samples">制作例</a>
+      <a href="#process" data-ja="流れ" data-en="Process">流れ</a>
+      <a href="#contact" class="cta-mini" data-ja="仕事の連絡" data-en="Contact">仕事の連絡</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-ja" aria-pressed="true">日本語</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div>
+  <div class="hero-ghost" aria-hidden="true">DESIGN × VIDEO × JAPANESE × DESIGN × VIDEO × JAPANESE ×&nbsp;</div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge fade-up" style="--d:.05s"><i></i><span data-ja="日本在住" data-en="BASED IN JAPAN">日本在住</span></span>
+      <h1 aria-label="taku7works"><span class="ch" style="--i:0">t</span><span class="ch" style="--i:1">a</span><span class="ch" style="--i:2">k</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">7</span><span class="ch y" style="--i:5">w</span><span class="ch y" style="--i:6">o</span><span class="ch y" style="--i:7">r</span><span class="ch y" style="--i:8">k</span><span class="ch y" style="--i:9">s</span></h1>
+      <p class="role fade-up" style="--d:.55s"><span class="hl" data-ja="デザイナー／動画クリエイター" data-en="Designer &amp; Video Creator">デザイナー／動画クリエイター</span></p>
+      <p class="lead fade-up" style="--d:.68s" data-ja="HP・LP制作からロゴ、SNSデザイン、ショート動画編集、日本語ローカライズ／校正まで。「伝わるデザイン」と「自然な日本語」で、あなたの商品・サービスの魅力を届けるお手伝いをします。"
+         data-en="Landing pages, logos, social media design, short-form video editing, and native Japanese localization &amp; proofreading — design that communicates, and Japanese that reads naturally.">
+        HP・LP制作からロゴ、SNSデザイン、ショート動画編集、日本語ローカライズ／校正まで。「伝わるデザイン」と「自然な日本語」で、あなたの商品・サービスの魅力を届けるお手伝いをします。</p>
+      <div class="hero-ctas fade-up" style="--d:.8s">
+        <a class="btn btn-mail" href="mailto:taku.ai.log@gmail.com?subject=%E3%81%8A%E4%BB%95%E4%BA%8B%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%20%2F%20Work%20inquiry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span data-ja="メールで相談する" data-en="Email me">メールで相談する</span>
+        </a>
+        <a class="btn btn-ghost" href="#works" data-ja="制作例を見る ↓" data-en="See sample work ↓">制作例を見る ↓</a>
+      </div>
+      <ul class="hero-tags fade-up" style="--d:.92s">
+        <li>Web / Landing Page</li><li>Logo</li><li>SNS / Banner</li><li>Short Video</li><li>Japanese Localization</li>
+      </ul>
+    </div>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="layer" data-depth="10" style="left:0;top:0;right:0;bottom:0">
+        <div class="mock-browser floaty" style="position:absolute;left:0;top:44px">
+          <div class="bar"><i style="background:#e63b47"></i><i style="background:#ffc93c"></i><i style="background:#2fbfa8"></i><span class="url">taku7works.github.io</span></div>
+          <div class="body">
+            <div class="k">LANDING PAGE</div>
+            <div class="t"><span data-ja="伝わる<em>デザイン</em>を、" data-en="Design that">伝わる<em>デザイン</em>を、</span><br><span data-ja="届けます。" data-en="<em>communicates.</em>">届けます。</span></div>
+            <div class="lines"><i></i><i></i><i></i></div>
+            <span class="pill" data-ja="申し込む →" data-en="Get started →">申し込む →</span>
+          </div>
+        </div>
+      </div>
+      <div class="layer" data-depth="22" style="left:0;top:0;right:0;bottom:0">
+        <div class="mock-phone floaty" style="position:absolute;right:2px;top:96px">
+          <div class="scr">
+            <span class="play"><svg viewBox="0 0 24 24" fill="#e63b47" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="cap" data-ja="最後まで<br>見たくなる編集" data-en="Editing that<br>keeps watching">最後まで<br>見たくなる編集</span>
+            <span class="prog"></span>
+          </div>
+        </div>
+        <div class="mock-logo floaty" style="position:absolute;right:38px;top:-6px"><div><b>t7</b><small>LOGO</small></div></div>
+      </div>
+      <div class="layer" data-depth="16" style="left:0;top:0;right:0;bottom:0">
+        <div class="mock-sns floaty" style="position:absolute;left:26px;bottom:6px">
+          <span class="ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></span>
+          <span><b>SNS / Banner</b><small data-ja="スクロールを止める投稿" data-en="Scroll-stopping posts">スクロールを止める投稿</small></span>
+        </div>
+        <span class="chip chip-a floaty">EN → JP</span>
+        <span class="chip chip-b floaty" data-ja="修正2回まで込み" data-en="2 revisions included">修正2回まで込み</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">
+  <div class="track">
+    <span>HP・LP制作</span><span>LOGO DESIGN</span><span>SNS・バナー</span><span>SHORT VIDEO</span><span>日本語ローカライズ</span><span>WEB DESIGN</span>
+    <span>HP・LP制作</span><span>LOGO DESIGN</span><span>SNS・バナー</span><span>SHORT VIDEO</span><span>日本語ローカライズ</span><span>WEB DESIGN</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+  <section id="services">
+    <div class="sec-head rv">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="k">Services</div>
+      <h2 data-ja="できること・料金目安" data-en="Services &amp; starting prices">できること・料金目安</h2>
+      <p data-ja="国内はココナラ、海外はFiverrでも受け付けています。内容によって変わるので、まずはお気軽にご相談ください。修正は2回まで含みます。"
+         data-en="Order via Coconala (Japan) or Fiverr (international). Prices vary by scope — feel free to ask first. Two revisions included.">
+        国内はココナラ、海外はFiverrでも受け付けています。内容によって変わるので、まずはお気軽にご相談ください。修正は2回まで含みます。</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc rv tilt" style="--c:var(--yellow);--d:0s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10.5 6.5h.01"/></svg></div>
+        <h3 data-ja="HP・LP制作" data-en="Website / Landing Page">HP・LP制作</h3>
+        <div class="sub">WEB DESIGN</div>
+        <p data-ja="クリーンでモダンなランディングページ・小規模ビジネス向けウェブサイト。スマホ対応で、申し込み・予約につながる構成を意識して作ります。"
+           data-en="Clean, modern landing pages and small-business websites, fully responsive and built to convert visitors into inquiries.">
+          クリーンでモダンなランディングページ・小規模ビジネス向けウェブサイト。スマホ対応で、申し込み・予約につながる構成を意識して作ります。</p>
+        <dl class="price">
+          <div><dt data-ja="国内（ココナラ）" data-en="Japan (Coconala)">国内（ココナラ）</dt><dd>30,000<small>円〜</small></dd></div>
+          <div><dt>Fiverr</dt><dd>$150<small>〜</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="svc rv tilt" style="--c:var(--pink);--d:.08s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></div>
+        <h3 data-ja="ロゴデザイン" data-en="Logo Design">ロゴデザイン</h3>
+        <div class="sub">LOGO</div>
+        <p data-ja="ブランドの顔になるロゴを3案ご提案。SNSアイコンや名刺、ウェブサイトなど、使い道に合わせて展開しやすい形で納品します。"
+           data-en="Three logo concepts for your brand, delivered in formats ready for social icons, business cards, and your website.">
+          ブランドの顔になるロゴを3案ご提案。SNSアイコンや名刺、ウェブサイトなど、使い道に合わせて展開しやすい形で納品します。</p>
+        <dl class="price">
+          <div><dt data-ja="国内（ココナラ・3案）" data-en="Japan (Coconala, 3 concepts)">国内（ココナラ・3案）</dt><dd>10,000<small>円〜</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="svc rv tilt" style="--c:var(--teal);--d:0s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></div>
+        <h3 data-ja="SNSデザイン・バナー" data-en="Social Media &amp; Banners">SNSデザイン・バナー</h3>
+        <div class="sub">SNS / BANNER / ICON</div>
+        <p data-ja="スクロールを止めるInstagram投稿・バナー広告、アイコン＋ヘッダーのセットまで。世界観をそろえたデザインで発信を後押しします。"
+           data-en="Scroll-stopping Instagram posts and banner ads, plus matching profile icon &amp; header sets with a consistent look.">
+          スクロールを止めるInstagram投稿・バナー広告、アイコン＋ヘッダーのセットまで。世界観をそろえたデザインで発信を後押しします。</p>
+        <dl class="price">
+          <div><dt data-ja="バナー・SNS画像" data-en="Banners / SNS images">バナー・SNS画像</dt><dd>2,000<small>円〜</small></dd></div>
+          <div><dt data-ja="アイコン＋ヘッダー" data-en="Icon + header set">アイコン＋ヘッダー</dt><dd>3,000<small>円〜</small></dd></div>
+          <div><dt>Fiverr</dt><dd>$15<small>〜</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="svc rv tilt" style="--c:var(--accent);--d:.08s">
+        <div class="ic light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="m10.5 9 4 3-4 3z" fill="currentColor" stroke="none"/></svg></div>
+        <h3 data-ja="ショート動画編集" data-en="Short Video Editing">ショート動画編集</h3>
+        <div class="sub">TIKTOK / REELS / SHORTS</div>
+        <p data-ja="TikTok・リール・YouTubeショート用の縦型動画編集。テロップとテンポで、最後まで見てもらえる動画に仕上げます。"
+           data-en="Vertical video editing for TikTok, Reels, and YouTube Shorts — captions and pacing that keep viewers watching to the end.">
+          TikTok・リール・YouTubeショート用の縦型動画編集。テロップとテンポで、最後まで見てもらえる動画に仕上げます。</p>
+        <dl class="price">
+          <div><dt data-ja="国内（ココナラ）" data-en="Japan (Coconala)">国内（ココナラ）</dt><dd>5,000<small>円〜</small></dd></div>
+          <div><dt>Fiverr</dt><dd>$35<small>〜</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="svc rv tilt" style="--c:#3b4f86;--d:.16s">
+        <div class="ic light" style="background:#22315c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5 9.5M5.5 8.5c1.5 3 4.5 5.8 8 7"/><path d="m13 21 4.5-10L22 21M14.8 17h5.4"/></svg></div>
+        <h3 data-ja="日本語ローカライズ／校正" data-en="Japanese Localization / Proofreading">日本語ローカライズ／校正</h3>
+        <div class="sub">EN → JP / NATIVE CHECK</div>
+        <p data-ja="翻訳っぽくない、自然な日本語へ。ウェブサイト・SNS・商品説明などの文章を、日本在住ネイティブの目で整えます。"
+           data-en="Japanese that sounds natural, not translated. Web, social, and product copy polished by a native speaker living in Japan.">
+          翻訳っぽくない、自然な日本語へ。ウェブサイト・SNS・商品説明などの文章を、日本在住ネイティブの目で整えます。</p>
+        <dl class="price">
+          <div><dt>Fiverr</dt><dd>$25<small>〜</small></dd></div>
+          <div><dt data-ja="国内のご依頼" data-en="Domestic requests">国内のご依頼</dt><dd style="font-size:1rem" data-ja="メールで相談" data-en="Ask by email">メールで相談</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="note rv" data-ja="※ 料金は目安です。ボリューム・納期により変わります。修正は2回まで料金に含みます。"
+       data-en="* Starting prices. Final quotes depend on scope and timeline. Two revisions included.">
+      ※ 料金は目安です。ボリューム・納期により変わります。修正は2回まで料金に含みます。</p>
+  </section>
+
+  <section id="works">
+    <div class="sec-head rv">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <div class="k">Samples</div>
+      <h2 data-ja="制作例（サンプル）" data-en="Sample work">制作例（サンプル）</h2>
+      <p data-ja="実際に触って確認できるサンプルサイトです。タップすると別タブで開きます。動きやスマホ表示もそのままご覧ください。"
+         data-en="A live sample site you can actually open and scroll through — animation and mobile layout included.">
+        実際に触って確認できるサンプルサイトです。タップすると別タブで開きます。動きやスマホ表示もそのままご覧ください。</p>
+    </div>
+    <div class="works">
+      <a class="work rv rv-l" href="https://taku7works.github.io/sample-cafe/" target="_blank" rel="noopener">
+        <div class="scene">
+          <span class="sample-badge">SAMPLE SITE</span>
+          <svg viewBox="0 0 640 376" role="img" aria-label="古民家カフェのサンプルサイトのイラスト">
+            <rect width="640" height="376" fill="#f3e7d3"/>
+            <circle cx="540" cy="74" r="46" fill="#ffc93c"/>
+            <path d="M0 300 Q160 250 330 292 T640 286 V376 H0 Z" fill="#cfe0c3"/>
+            <rect x="150" y="168" width="340" height="140" rx="8" fill="#fff8ec"/>
+            <path d="M128 176 L320 92 L512 176 Z" fill="#7a4a2b"/>
+            <rect x="292" y="230" width="56" height="78" rx="6" fill="#7a4a2b"/>
+            <rect x="182" y="206" width="72" height="58" rx="6" fill="#bcd8e8"/>
+            <rect x="386" y="206" width="72" height="58" rx="6" fill="#bcd8e8"/>
+            <path d="M182 235h72M218 206v58M386 235h72M422 206v58" stroke="#fff8ec" stroke-width="5"/>
+            <rect x="252" y="128" width="136" height="40" rx="20" fill="#10182e"/>
+            <text x="320" y="155" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#ffc93c">喫茶つむぎびより</text>
+            <circle cx="96" cy="238" r="42" fill="#7fb069"/><rect x="90" y="266" width="12" height="44" fill="#7a4a2b"/>
+            <circle cx="552" cy="226" r="50" fill="#5e9c59"/><rect x="546" y="258" width="12" height="52" fill="#7a4a2b"/>
+            <path d="M250 376 L306 308 h28 L392 376 Z" fill="#e5d3ae"/>
+          </svg>
+          <span class="go" aria-hidden="true">→</span>
+        </div>
+        <div class="body">
+          <h3 data-ja="カフェのホームページ（サンプルサイト）" data-en="Café website (sample site)">カフェのホームページ（サンプルサイト）</h3>
+          <p data-ja="古民家カフェ「喫茶つむぎびより」を想定したサンプルサイト。メニュー・アクセス・予約フォームまで実際に触って確認できます。"
+             data-en="A sample site for a fictional old-house café — menu, access, and a reservation form you can try.">
+            古民家カフェ「喫茶つむぎびより」を想定したサンプルサイト。メニュー・アクセス・予約フォームまで実際に触って確認できます。</p>
+          <div class="url">taku7works.github.io/sample-cafe/</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head rv">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <div class="k">Process</div>
+      <h2 data-ja="ご依頼の流れ" data-en="How it works">ご依頼の流れ</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:0s"><div class="n">01</div>
+        <h3 data-ja="ご相談" data-en="Inquiry">ご相談</h3>
+        <p data-ja="メールまたは各プラットフォームから、作りたいもの・希望納期をお知らせください。" data-en="Tell me what you need and your timeline, by email or via a platform.">メールまたは各プラットフォームから、作りたいもの・希望納期をお知らせください。</p></div>
+      <div class="step rv" style="--d:.1s"><div class="n">02</div>
+        <h3 data-ja="お見積もり" data-en="Quote">お見積もり</h3>
+        <p data-ja="内容を確認して、料金と納期をご提示します。ご納得いただいてから開始します。" data-en="I'll confirm the price and delivery date before we start.">内容を確認して、料金と納期をご提示します。ご納得いただいてから開始します。</p></div>
+      <div class="step rv" style="--d:.2s"><div class="n">03</div>
+        <h3 data-ja="制作・確認" data-en="Creation &amp; review">制作・確認</h3>
+        <p data-ja="制作したものをご確認いただき、修正は2回まで対応します。" data-en="Review the work and request changes — up to two revision rounds included.">制作したものをご確認いただき、修正は2回まで対応します。</p></div>
+      <div class="step rv" style="--d:.3s"><div class="n">04</div>
+        <h3 data-ja="納品" data-en="Delivery">納品</h3>
+        <p data-ja="最終データを納品します。使い方で分からない点があればお気軽にどうぞ。" data-en="Final files delivered. Questions about usage are always welcome.">最終データを納品します。使い方で分からない点があればお気軽にどうぞ。</p></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:18px">
+    <div class="contact-box rv">
+      <div class="orb"></div><div class="orb orb-y"></div>
+      <h2 data-ja="仕事の連絡はこちらから" data-en="Contact / Order here">仕事の連絡はこちらから</h2>
+      <p class="lead" data-ja="ご相談・お見積もりはメールからどうぞ。プラットフォーム経由のご依頼も歓迎です。日本語・英語どちらでも大丈夫です。"
+         data-en="For inquiries and quotes, email works best. You can also order through the platforms below. Japanese and English are both welcome.">
+        ご相談・お見積もりはメールからどうぞ。プラットフォーム経由のご依頼も歓迎です。日本語・英語どちらでも大丈夫です。</p>
+
+      <div class="mail-row">
+        <a class="btn btn-mail" href="mailto:taku.ai.log@gmail.com?subject=%E3%81%8A%E4%BB%95%E4%BA%8B%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%20%2F%20Work%20inquiry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span data-ja="メールを送る" data-en="Send an email">メールを送る</span>
+        </a>
+        <span class="mail-addr">taku.ai.log@gmail.com</span>
+        <button type="button" class="copy-btn" id="copy-mail" data-ja="アドレスをコピー" data-en="Copy address">アドレスをコピー</button>
+      </div>
+
+      <div class="plat-grid">
+        <div class="plat">
+          <h3><i></i><span data-ja="ココナラ（国内）" data-en="Coconala (Japan)">ココナラ（国内）</span></h3>
+          <ul>
+            <li><a href="https://coconala.com/services/4586734" target="_blank" rel="noopener"><span data-ja="HP・LP制作" data-en="Website / Landing Page">HP・LP制作</span><span class="p">30,000円〜</span></a></li>
+            <li><a href="https://coconala.com/services/4586777" target="_blank" rel="noopener"><span data-ja="ロゴデザイン（3案）" data-en="Logo design (3 concepts)">ロゴデザイン（3案）</span><span class="p">10,000円〜</span></a></li>
+            <li><a href="https://coconala.com/services/4586766" target="_blank" rel="noopener"><span data-ja="バナー・SNS画像" data-en="Banners / SNS images">バナー・SNS画像</span><span class="p">2,000円〜</span></a></li>
+            <li><a href="https://coconala.com/services/4586750" target="_blank" rel="noopener"><span data-ja="アイコン＋ヘッダー" data-en="Icon + header set">アイコン＋ヘッダー</span><span class="p">3,000円〜</span></a></li>
+            <li><a href="https://coconala.com/services/4586761" target="_blank" rel="noopener"><span data-ja="ショート動画編集" data-en="Short video editing">ショート動画編集</span><span class="p">5,000円〜</span></a></li>
+          </ul>
+        </div>
+        <div class="plat">
+          <h3><i></i>Fiverr (International)</h3>
+          <ul>
+            <li><a class="big-link" href="https://www.fiverr.com/taku077" target="_blank" rel="noopener"><span data-ja="Fiverrプロフィールを見る" data-en="View my Fiverr profile">Fiverrプロフィールを見る</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+          <p class="desc" data-ja="Landing page $150〜 / Short video $35〜 / Instagram posts &amp; banners $15〜 / Japanese localization $25〜"
+             data-en="Landing page from $150 / Short video from $35 / Instagram posts &amp; banners from $15 / Japanese localization from $25">
+            Landing page $150〜 / Short video $35〜 / Instagram posts &amp; banners $15〜 / Japanese localization $25〜</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i class="dot"></i>taku7<span>works</span></a>
+    <span data-ja="デザイナー／動画クリエイター（日本在住）" data-en="Designer &amp; Video Creator — based in Japan">デザイナー／動画クリエイター（日本在住）</span>
+    <a class="mail" href="mailto:taku.ai.log@gmail.com">taku.ai.log@gmail.com</a>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="m" href="mailto:taku.ai.log@gmail.com?subject=%E3%81%8A%E4%BB%95%E4%BA%8B%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%20%2F%20Work%20inquiry" data-ja="メールで相談" data-en="Email me">メールで相談</a>
+  <a class="c" href="#contact" data-ja="依頼先リンク" data-en="Order links">依頼先リンク</a>
+</div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language toggle */
+  var jaBtn=document.getElementById('lang-ja'), enBtn=document.getElementById('lang-en');
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    var nodes=document.querySelectorAll('[data-ja]');
+    for(var i=0;i<nodes.length;i++){
+      var v=nodes[i].getAttribute('data-'+lang);
+      if(v!==null) nodes[i].innerHTML=v;
+    }
+    jaBtn.setAttribute('aria-pressed', lang==='ja' ? 'true' : 'false');
+    enBtn.setAttribute('aria-pressed', lang==='en' ? 'true' : 'false');
+  }
+  jaBtn.addEventListener('click',function(){setLang('ja')});
+  enBtn.addEventListener('click',function(){setLang('en')});
+
+  /* copy email */
+  var copyBtn=document.getElementById('copy-mail');
+  copyBtn.addEventListener('click',function(){
+    var addr='taku.ai.log@gmail.com';
+    function done(){
+      var orig=copyBtn.innerHTML;
+      copyBtn.textContent = document.documentElement.lang==='en' ? 'Copied!' : 'コピーしました ✓';
+      copyBtn.classList.add('done');
+      setTimeout(function(){ copyBtn.innerHTML=orig; copyBtn.classList.remove('done'); },2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(done,function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=addr; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* scroll reveal — replays every time an element re-enters */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('in', e.isIntersecting);
+      });
+    },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* scroll progress bar */
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0 ? (h.scrollTop/max*100) : 0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  if(!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    /* hero parallax */
+    var hero=document.querySelector('.hero'), layers=document.querySelectorAll('#stage .layer');
+    hero.addEventListener('pointermove',function(ev){
+      var r=hero.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+      layers.forEach(function(l){
+        var d=parseFloat(l.getAttribute('data-depth'))||10;
+        l.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)';
+      });
+    });
+    hero.addEventListener('pointerleave',function(){
+      layers.forEach(function(l){ l.style.transform=''; });
+    });
+
+    /* card tilt */
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('pointermove',function(ev){
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave',function(){ card.style.transform=''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
